@@ -1,0 +1,16 @@
+#+OPTIONS: ^:nil
+
+trace: Spans, instants and counters in a fixed ring, snapshot as a Fuchsia trace.
+
+Always on. An event is 32 bytes in a ring that overwrites its oldest entry;
+recording one reads the clock and writes one slot. snapshot fills a caller's
+buffer with the ring, oldest first, in the Fuchsia trace format. Names are
+registered once and used by id. One Trace per thread.
+
+Architectures: x86_64, arm64.
+
+#+begin_src sh
+make check
+#+end_src
+
+MIT, see LICENSE.
