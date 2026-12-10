@@ -1,5 +1,7 @@
 ## Unreleased
 
+## Release v0.1.0
+
 - `Trace`: `begin`/`end` spans, `instant`, `counter`, each with one `i64`
   argument, in a power-of-two ring that overwrites its oldest event.
 - `name`: registers a name once and returns its id.

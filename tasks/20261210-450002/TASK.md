@@ -40,6 +40,6 @@ Two runs on each machine.
 | instant, clock taken out        | 2.12, 2.11 ns   | 3.83, 2.94 ns   |
 | snapshot, 65,536 events         | 376.0, 372.6 us | 605.5, 545.5 us |
 
-The Xeon is gt-algo, an m7i-flex.xlarge, at nice -n 19 with a load average
+The Xeon is an EC2 m7i-flex.xlarge, at nice -n 19 with a load average
 of 5.8 to 6.5 on 4 vCPUs. The clock read is nearly all of the cost; the ring
 write is a few nanoseconds.
