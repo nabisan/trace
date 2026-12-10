@@ -4,4 +4,7 @@ check:
 	cargo test
 	RUSTDOCFLAGS="-D warnings" cargo doc --no-deps
 
-.PHONY: check
+bench:
+	cargo bench --bench trace
+
+.PHONY: check bench

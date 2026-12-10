@@ -4,13 +4,28 @@ trace: Spans, instants and counters in a fixed ring, snapshot as a Fuchsia trace
 
 Always on. An event is 32 bytes in a ring that overwrites its oldest entry;
 recording one reads the clock and writes one slot. snapshot fills a caller's
-buffer with the ring, oldest first, in the Fuchsia trace format. Names are
-registered once and used by id. One Trace per thread.
+buffer with the ring, oldest first, in the Fuchsia trace format, which the
+Perfetto UI opens. Names are registered once and used by id. One Trace per
+thread.
 
 Architectures: x86_64, arm64.
 
 #+begin_src sh
 make check
+make bench
+cargo run --example sample -- sample.fxt
 #+end_src
+
+Measured 2026-12-10 with make bench:
+
+|                                 | Apple M4 | Xeon 8488C   |
+|---------------------------------+----------+--------------|
+| span, begin + end               | 56 ns    | 63-65 ns     |
+| instant or counter              | 28 ns    | 33-36 ns     |
+| the clock read alone            | 27-28 ns | 33-37 ns     |
+| snapshot, 65,536 events, 2.6 MB | 0.37 ms  | 0.55-0.61 ms |
+
+The Xeon is an m7i-flex.xlarge at nice 19 with a load average near 6 on 4
+vCPUs, so its figures run high.
 
 MIT, see LICENSE.
